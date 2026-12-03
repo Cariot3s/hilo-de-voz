@@ -1,0 +1,16 @@
+name: Mantener activo Supabase
+# Supabase (plan gratuito) pausa los proyectos tras unos días sin actividad.
+# Cada 3 días se hace una consulta mínima con la clave pública (la misma que ya va en index.html).
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consulta mínima
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" "https://arqqffxddpjotpdsvvpk.supabase.co/rest/v1/" -H "apikey: $KEY" -H "Authorization: Bearer $KEY"
+        env:
+          KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFycXFmZnhkZHBqb3RwZHN2dnBrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ2MDU0MzMsImV4cCI6MjExMDE4MTQzM30.8ynbrwHnOIKo4_ig85_ZDOtbOujHfbp983yC8J2BJu4
